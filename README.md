@@ -193,6 +193,227 @@ VITE_REOWN_PROJECT_ID=your_project_id_here
 - 统一的圆角设计
 - Inter 字体
 
+## 编辑器配置指南
+
+为了获得最佳的开发体验，建议为你的编辑器配置以下设置和扩展。
+
+### Cursor IDE 配置
+
+Cursor 是基于 GPT 的 AI 辅助编程 IDE，特别适合 Web3 开发。
+
+#### 推荐扩展
+- **TypeScript and JavaScript Language Features** - TypeScript 支持
+- **Tailwind CSS IntelliSense** - Tailwind CSS 自动补全
+- **ESLint** - 代码质量检查
+- **Prettier** - 代码格式化
+- **GitLens** - Git 增强功能
+
+#### Cursor 设置配置
+在 `.cursorrules` 文件中添加项目特定的规则：
+
+```markdown
+# .cursorrules
+
+## 项目概述
+这是一个使用 React + TypeScript + Web3 的前端项目。
+
+## 技术栈
+- React 18 + TypeScript
+- Vite 构建工具
+- Tailwind CSS + shadcn/ui
+- Web3: @reown/appkit + viem
+- 状态管理: zustand
+- 国际化: react-i18next
+
+## 代码规范
+- 使用 TypeScript 严格模式
+- 遵循 ESLint 配置
+- 使用 Prettier 格式化
+- 提交信息遵循 Conventional Commits
+
+## Web3 开发指南
+- 优先使用 @reown/appkit 进行钱包连接
+- 使用 viem 进行区块链交互
+- 正确处理异步操作和错误状态
+- 支持多链环境
+
+## 设计原则
+- 避免过度居中布局
+- 不使用紫色渐变
+- 避免统一的圆角设计
+- 不使用 Inter 字体
+```
+
+#### 工作区设置
+创建 `.vscode/settings.json`（Cursor 会继承）：
+
+```json
+{
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    ["tv\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],
+  "emmet.includeLanguages": {
+    "typescript": "typescriptreact",
+    "javascript": "javascriptreact"
+  }
+}
+```
+
+### VS Code 配置
+
+#### 推荐扩展
+1. **TypeScript Hero** - TypeScript 导入管理
+2. **Auto Rename Tag** - 自动重命名 HTML/JSX 标签
+3. **Bracket Pair Colorizer 2** - 括号配对高亮
+4. **Color Highlight** - 颜色值高亮
+5. **Indenticator** - 缩进指示器
+6. **Material Icon Theme** - 文件图标主题
+
+#### 工作区设置
+在 `.vscode/settings.json` 中配置：
+
+```json
+{
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.suggest.autoImports": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "tailwindCSS.includeLanguages": {
+    "typescript": "typescript",
+    "typescriptreact": "typescriptreact"
+  },
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    ["cn\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    ["tv\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],
+  "emmet.includeLanguages": {
+    "typescript": "typescriptreact",
+    "javascript": "javascriptreact"
+  },
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "css.validate": false,
+  "less.validate": false,
+  "scss.validate": false
+}
+```
+
+#### 推荐主题
+- **GitHub Dark** - 清晰易读
+- **Material Theme** - 现代化设计
+- **One Dark Pro** - 受欢迎的深色主题
+
+### Claude Desktop 配置
+
+#### MCP (Model Context Protocol) 服务器配置
+在 Claude Desktop 中配置 MCP 服务器以增强 Web3 开发能力。
+
+创建 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "web3-dev": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything", "--port", "3001"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    "blockchain-explorer": {
+      "command": "python3",
+      "args": ["-m", "mcp_server.blockchain", "--config", "./mcp-blockchain-config.json"],
+      "cwd": "/path/to/your/project"
+    }
+  }
+}
+```
+
+#### 项目特定的 Claude 配置
+在项目根目录创建 `.claude-config.json`：
+
+```json
+{
+  "project": {
+    "name": "Web3 Artifacts Builder",
+    "type": "react-web3-app",
+    "techStack": [
+      "React 18",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "@reown/appkit",
+      "viem",
+      "zustand",
+      "react-i18next"
+    ],
+    "codingGuidelines": {
+      "typescript": "strict",
+      "styling": "tailwind-utility-first",
+      "componentStructure": "functional-hooks",
+      "stateManagement": "zustand-slices",
+      "web3Integration": "appkit-viem"
+    },
+    "designConstraints": {
+      "avoidCenteredLayouts": true,
+      "avoidPurpleGradients": true,
+      "avoidUniformRoundedCorners": true,
+      "avoidInterFont": true
+    },
+    "commitConvention": "conventional-commits"
+  },
+  "ai": {
+    "model": "claude-3-5-sonnet-20241022",
+    "temperature": 0.7,
+    "maxTokens": 4096
+  },
+  "development": {
+    "autoFixLinting": true,
+    "autoFormat": true,
+    "runTestsOnSave": false,
+    "suggestWeb3Optimizations": true
+  }
+}
+```
+
+#### Claude 提示词模板
+创建 `.claude-prompts.md` 文件以定义常用任务：
+
+```markdown
+# Web3 Artifacts Builder - Claude 提示词
+
+## 创建新组件
+"创建一个名为 {ComponentName} 的 React 组件，使用 TypeScript 和 Tailwind CSS。组件应该：{功能描述}。确保遵循项目的设计指南，避免过度居中布局和紫色渐变。"
+
+## 添加 Web3 功能
+"为 {现有组件} 添加 Web3 功能：{功能描述}。使用 @reown/appkit 进行钱包连接，使用 viem 进行区块链交互。确保正确处理异步操作和错误状态。"
+
+## 国际化支持
+"为 {组件/页面} 添加国际化支持。创建相应的翻译键，并使用 react-i18next 的 useTranslation hook。支持中英文显示。"
+
+## 状态管理
+"使用 zustand 为 {功能} 创建状态管理。创建适当的状态切片，并提供必要的 actions 和 selectors。"
+
+## 样式优化
+"为 {组件} 优化 Tailwind CSS 样式。使用 shadcn/ui 组件库，确保响应式设计，并遵循项目的设计原则。"
+```
+
 ## 开发最佳实践
 
 ### 组件开发
